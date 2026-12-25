@@ -287,6 +287,10 @@ pub(crate) struct TransactionQueue {
 }
 
 impl TransactionQueue {
+    pub(crate) fn len(&self) -> usize {
+        self.transactions.len()
+    }
+
     pub(crate) fn append(&mut self, t: Transaction) {
         self.transactions.push(t);
     }

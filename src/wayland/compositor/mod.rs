@@ -658,6 +658,16 @@ impl CompositorClientState {
         }
     }
 
+    /// How many transactions of this client wait to be applied, for their own blockers or behind
+    /// others that do.
+    pub fn waiting_transactions(&self) -> usize {
+        self.queue
+            .lock()
+            .unwrap()
+            .as_ref()
+            .map_or(0, TransactionQueue::len)
+    }
+
     /// Set an additionally mapping between smithay's `Logical` coordinate space
     /// and this clients logical coordinate space.
     ///
