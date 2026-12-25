@@ -633,10 +633,13 @@ where
 
     fn destroyed(
         &self,
-        _state: &mut D,
+        state: &mut D,
         _client_id: wayland_server::backend::ClientId,
         _object: &WlSubsurface,
     ) {
+        if let Some(parent) = PrivateSurfaceData::get_parent(&self.surface) {
+            state.subsurface_destroyed(&self.surface, &parent);
+        }
         PrivateSurfaceData::unset_parent(&self.surface);
         PrivateSurfaceData::with_states(&self.surface, |state| {
             state

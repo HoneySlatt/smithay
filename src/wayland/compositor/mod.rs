@@ -606,6 +606,16 @@ pub trait CompositorHandler {
     /// of any surfaces of the client, when blockers held them.
     fn transaction_applied(&mut self) {}
 
+    /// `surface` is about to leave the tree of `parent`: its `wl_subsurface` was destroyed, which
+    /// unmaps it at once.
+    ///
+    /// Not called for a surface destroyed before its `wl_subsurface`: see
+    /// [`destroyed`](Self::destroyed), called while the surface still has its parent.
+    fn subsurface_destroyed(&mut self, surface: &WlSurface, parent: &WlSurface) {
+        let _ = surface;
+        let _ = parent;
+    }
+
     /// The surface was destroyed.
     ///
     /// This allows the compositor to clean up any uses of the surface.
