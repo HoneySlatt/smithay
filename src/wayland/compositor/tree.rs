@@ -150,6 +150,11 @@ impl PrivateSurfaceData {
         if let Some(BufferAssignment::NewBuffer(buffer)) = guard.current().buffer.take() {
             buffer.release();
         };
+        for cached in guard.cached() {
+            if let Some(BufferAssignment::NewBuffer(buffer)) = cached.buffer.take() {
+                buffer.release();
+            }
+        }
         if let Some(BufferAssignment::NewBuffer(buffer)) = guard.pending().buffer.take() {
             buffer.release();
         };
