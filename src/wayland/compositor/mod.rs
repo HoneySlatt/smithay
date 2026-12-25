@@ -598,6 +598,14 @@ pub trait CompositorHandler {
     /// using a pre-commit hook (see [`add_pre_commit_hook`]).
     fn commit(&mut self, surface: &WlSurface);
 
+    /// A transaction has been applied: [`commit`](Self::commit) was called for each of its
+    /// surfaces since the last call of this one.
+    ///
+    /// A transaction holds a surface and the synchronized subsurfaces whose state it takes. One
+    /// commit request, or one call of [`CompositorClientState::blocker_cleared`], may apply several,
+    /// of any surfaces of the client, when blockers held them.
+    fn transaction_applied(&mut self) {}
+
     /// The surface was destroyed.
     ///
     /// This allows the compositor to clean up any uses of the surface.
